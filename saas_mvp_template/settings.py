@@ -52,6 +52,14 @@ INSTALLED_APPS = [
     'rest_framework',
 ]
 
+# Custom user model
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+# Authentication URLs
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/dashboard/'
+LOGOUT_REDIRECT_URL = '/'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

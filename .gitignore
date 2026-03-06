@@ -31,3 +31,6 @@ htmlcov/
 *.seed
 *.out
 *.err
+
+# other
+tutorials/

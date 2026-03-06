@@ -1,0 +1,64 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Welcome - Django SaaS MVP{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Django SaaS MVP Template</h1>
+                <p class="lead">Build your SaaS application faster with our comprehensive Django template. Authentication, user management, and dashboard included.</p>
+                <div class="mt-4">
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-light btn-lg me-3">Get Started</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg">Login</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Features</h5>
+                        <ul class="list-unstyled">
+                            <li>✅ Email-based authentication</li>
+                            <li>✅ User profiles and management</li>
+                            <li>✅ Protected dashboard</li>
+                            <li>✅ Bootstrap UI components</li>
+                            <li>✅ PostgreSQL database</li>
+                            <li>✅ RESTful API ready</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Setup</h5>
+                    <p class="card-text">Get started in minutes with our pre-configured Django setup including authentication and user management.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Scalable Architecture</h5>
+                    <p class="card-text">Built with Django best practices and modular app structure for easy scaling and maintenance.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Production Ready</h5>
+                    <p class="card-text">Environment-based configuration, security features, and deployment-ready structure included.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

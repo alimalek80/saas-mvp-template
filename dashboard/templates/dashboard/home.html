@@ -1,0 +1,125 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard - Django SaaS MVP{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-primary text-white rounded p-4">
+                <h1 class="display-6">Welcome back, {{ short_name }}!</h1>
+                <p class="lead mb-0">Manage your account and access your workspace.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Overview -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Account Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Personal Information</h6>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold">Full Name:</td>
+                                    <td>{{ full_name|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Email:</td>
+                                    <td>{{ user.email }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Phone:</td>
+                                    <td>{{ profile.phone_number|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Timezone:</td>
+                                    <td>{{ profile.timezone }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Profile Information</h6>
+                            <div class="mb-3">
+                                <strong>Bio:</strong>
+                                <p class="text-muted">
+                                    {{ profile.bio|default:"Tell us about yourself by updating your profile." }}
+                                </p>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Notifications:</strong>
+                                <span class="badge bg-{% if profile.email_notifications %}success{% else %}secondary{% endif %}">
+                                    {% if profile.email_notifications %}Enabled{% else %}Disabled{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-primary">
+                            Edit Profile
+                        </a>
+                        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Stats -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">Account Stats</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="text-primary fw-bold h4">{{ user.date_joined|date:"M j" }}</div>
+                            <small class="text-muted">Joined</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-success fw-bold h4">{{ user.last_login|date:"M j"|default:"Never" }}</div>
+                            <small class="text-muted">Last Login</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section (Placeholder) -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="text-muted">No recent activity to show.</i>
+                        <p class="text-muted mt-2">
+                            Your app activity will appear here as you use the platform.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
