@@ -1,101 +1,61 @@
-{% extends 'core/base.html' %}
+{% extends 'dashboard/base_dashboard.html' %}
 
-{% block title %}Dashboard - Django SaaS MVP{% endblock %}
+{% block title %}Dashboard Overview - Django SaaS MVP{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <!-- Welcome Section -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="bg-primary text-white rounded p-4">
-                <h1 class="display-6">Welcome back, {{ short_name }}!</h1>
-                <p class="lead mb-0">Manage your account and access your workspace.</p>
-            </div>
+<!-- Welcome Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="bg-primary text-white rounded p-4">
+            <h1 class="h3 mb-1">Welcome back, {{ short_name }}!</h1>
+            <p class="mb-0 opacity-75">Here's what's happening with your account today.</p>
         </div>
     </div>
+</div>
 
+<!-- Main Dashboard Content -->
+<div class="row">
     <!-- Account Overview -->
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">Account Overview</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h6 class="text-muted">Personal Information</h6>
-                            <table class="table table-borderless">
-                                <tr>
-                                    <td class="fw-bold">Full Name:</td>
-                                    <td>{{ full_name|default:"Not provided" }}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold">Email:</td>
-                                    <td>{{ user.email }}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold">Phone:</td>
-                                    <td>{{ profile.phone_number|default:"Not provided" }}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold">Timezone:</td>
-                                    <td>{{ profile.timezone }}</td>
-                                </tr>
-                            </table>
-                        </div>
-                        <div class="col-md-6">
-                            <h6 class="text-muted">Profile Information</h6>
-                            <div class="mb-3">
-                                <strong>Bio:</strong>
-                                <p class="text-muted">
-                                    {{ profile.bio|default:"Tell us about yourself by updating your profile." }}
-                                </p>
-                            </div>
-                            <div class="mb-3">
-                                <strong>Notifications:</strong>
-                                <span class="badge bg-{% if profile.email_notifications %}success{% else %}secondary{% endif %}">
-                                    {% if profile.email_notifications %}Enabled{% else %}Disabled{% endif %}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center">
+                <i class="bi bi-person-circle me-2 text-primary"></i>
+                <h5 class="card-title mb-0">Account Overview</h5>
             </div>
-        </div>
-
-        <div class="col-lg-4">
-            <!-- Quick Actions -->
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h6 class="card-title mb-0">Quick Actions</h6>
-                </div>
-                <div class="card-body">
-                    <div class="d-grid gap-2">
-                        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-primary">
-                            Edit Profile
-                        </a>
-                        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger">
-                            Logout
-                        </a>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless mb-0">
+                            <tr>
+                                <td class="text-muted fw-medium" style="width: 40%;">Full Name:</td>
+                                <td>{{ full_name|default:"Not provided" }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted fw-medium">Email:</td>
+                                <td>{{ user.email }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted fw-medium">Phone:</td>
+                                <td>{{ profile.phone_number|default:"Not provided" }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted fw-medium">Timezone:</td>
+                                <td>{{ profile.timezone|default:"UTC" }}</td>
+                            </tr>
+                        </table>
                     </div>
-                </div>
-            </div>
-
-            <!-- Account Stats -->
-            <div class="card">
-                <div class="card-header">
-                    <h6 class="card-title mb-0">Account Stats</h6>
-                </div>
-                <div class="card-body">
-                    <div class="row text-center">
-                        <div class="col-6">
-                            <div class="text-primary fw-bold h4">{{ user.date_joined|date:"M j" }}</div>
-                            <small class="text-muted">Joined</small>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <strong class="text-muted">Bio:</strong>
+                            <p class="mt-1 mb-0">
+                                {{ profile.bio|default:"Tell us about yourself by updating your profile." }}
+                            </p>
                         </div>
-                        <div class="col-6">
-                            <div class="text-success fw-bold h4">{{ user.last_login|date:"M j"|default:"Never" }}</div>
-                            <small class="text-muted">Last Login</small>
+                        <div class="mb-3">
+                            <strong class="text-muted">Notifications:</strong>
+                            <span class="badge bg-{% if profile.email_notifications %}success{% else %}secondary{% endif %} ms-2">
+                                {% if profile.email_notifications %}Enabled{% else %}Disabled{% endif %}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -103,21 +63,123 @@
         </div>
     </div>
 
-    <!-- Recent Activity Section (Placeholder) -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">Recent Activity</h5>
+    <!-- Quick Actions Sidebar -->
+    <div class="col-lg-4 mb-4">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center">
+                <i class="bi bi-lightning-charge me-2 text-warning"></i>
+                <h6 class="card-title mb-0">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-person-gear me-1"></i> Edit Profile
+                    </a>
+                    <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger">
+                        <i class="bi bi-box-arrow-right me-1"></i> Logout
+                    </a>
                 </div>
-                <div class="card-body">
-                    <div class="text-center py-4">
-                        <i class="text-muted">No recent activity to show.</i>
-                        <p class="text-muted mt-2">
-                            Your app activity will appear here as you use the platform.
-                        </p>
+            </div>
+        </div>
+
+        <!-- Account Stats -->
+        <div class="card">
+            <div class="card-header d-flex align-items-center">
+                <i class="bi bi-graph-up me-2 text-success"></i>
+                <h6 class="card-title mb-0">Account Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="text-primary fw-bold h4">{{ user.date_joined|date:"M j" }}</div>
+                        <small class="text-muted">Member Since</small>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-success fw-bold h4">
+                            {% if user.last_login %}
+                                {{ user.last_login|date:"M j" }}
+                            {% else %}
+                                <i class="bi bi-dash"></i>
+                            {% endif %}
+                        </div>
+                        <small class="text-muted">Last Login</small>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Cards Row -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <h5 class="mb-3">Platform Features <small class="text-muted">- Get started with these modules</small></h5>
+    </div>
+
+    <!-- Workspaces Card -->
+    <div class="col-sm-6 col-lg-3 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 60px; height: 60px;">
+                    <i class="bi bi-collection fs-4 text-primary"></i>
+                </div>
+                <h6 class="card-title">Workspaces</h6>
+                <p class="card-text text-muted small">Organize your projects and collaborate with your team.</p>
+                <a href="{% url 'workspaces:home' %}" class="btn btn-outline-primary btn-sm">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Card -->
+    <div class="col-sm-6 col-lg-3 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 60px; height: 60px;">
+                    <i class="bi bi-folder fs-4 text-success"></i>
+                </div>
+                <h6 class="card-title">Projects</h6>
+                <p class="card-text text-muted small">Manage your projects and track progress effectively.</p>
+                <a href="{% url 'projects:home' %}" class="btn btn-outline-success btn-sm">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Billing Card -->
+    <div class="col-sm-6 col-lg-3 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 60px; height: 60px;">
+                    <i class="bi bi-credit-card fs-4 text-warning"></i>
+                </div>
+                <h6 class="card-title">Billing</h6>
+                <p class="card-text text-muted small">Manage your subscription and payment methods.</p>
+                <a href="{% url 'billing:home' %}" class="btn btn-outline-warning btn-sm">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Card -->
+    <div class="col-sm-6 col-lg-3 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 60px; height: 60px;">
+                    <i class="bi bi-gear fs-4 text-info"></i>
+                </div>
+                <h6 class="card-title">API Access</h6>
+                <p class="card-text text-muted small">Integrate with our API and manage your keys.</p>
+                <a href="{% url 'api:home' %}" class="btn btn-outline-info btn-sm">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>

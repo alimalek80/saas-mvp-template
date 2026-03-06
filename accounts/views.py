@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib import messages
@@ -26,11 +26,20 @@ class CustomLoginView(LoginView):
         return reverse_lazy('dashboard:home')
 
 
-class CustomLogoutView(LogoutView):
+def logout_view(request):
     """
-    Custom logout view.
+    Custom logout view that handles both GET and POST requests.
+    GET: Show logout confirmation page
+    POST: Actually log out the user
     """
-    template_name = 'accounts/logout.html'
+    if request.method == 'POST':
+        # Handle actual logout
+        logout(request)
+        messages.info(request, 'You have been successfully logged out.')
+        return render(request, 'accounts/logout.html')
+    else:
+        # Show logout confirmation page for GET requests
+        return render(request, 'accounts/logout_confirm.html')
 
 
 class SignUpView(CreateView):

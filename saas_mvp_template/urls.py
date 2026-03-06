@@ -5,5 +5,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('dashboard/', include('dashboard.urls')),
-    path('', include('core.urls')),  # We'll create this for the home page
+    path('workspaces/', include('workspaces.urls')),
+    path('projects/', include('projects.urls')),
+    path('billing/', include('billing.urls')),
+    path('api/', include('api.urls')),
+    path('', include('core.urls')),  # Home page and public routes
 ]

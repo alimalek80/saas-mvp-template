@@ -1,0 +1,69 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <div class="d-flex align-items-center">
+        <!-- Mobile menu toggle (visible only on small screens) -->
+        <button class="btn btn-outline-secondary d-md-none me-3" type="button" 
+                data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+            <i class="bi bi-list"></i>
+        </button>
+        
+        <!-- Page title -->
+        <h1 class="h2 mb-0">
+            {% block page_title %}
+                {% if request.resolver_match.url_name == 'home' %}
+                    Dashboard
+                {% elif request.resolver_match.namespace == 'workspaces' %}
+                    Workspaces
+                {% elif request.resolver_match.namespace == 'projects' %}
+                    Projects
+                {% elif request.resolver_match.namespace == 'billing' %}
+                    Billing
+                {% elif request.resolver_match.namespace == 'api' %}
+                    API
+                {% else %}
+                    Dashboard
+                {% endif %}
+            {% endblock %}
+        </h1>
+    </div>
+
+    <!-- Header actions -->
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <!-- Quick actions can go here -->
+        </div>
+        
+        <!-- User dropdown -->
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center" 
+                    type="button" id="userDropdown" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i>
+                <span class="d-none d-sm-inline">{{ user.get_short_name }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><h6 class="dropdown-header">{{ user.email }}</h6></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:profile_edit' %}">
+                    <i class="bi bi-person-gear me-2"></i>Edit Profile
+                </a></li>
+                <li><a class="dropdown-item" href="{% url 'core:home' %}">
+                    <i class="bi bi-house me-2"></i>Home Page
+                </a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile sidebar offcanvas -->
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title text-primary">SaaS MVP</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        {% include 'dashboard/components/sidebar.html' %}
+    </div>
+</div>

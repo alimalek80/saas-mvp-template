@@ -1,0 +1,44 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Projects - Django SaaS MVP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-folder" style="font-size: 4rem; color: #198754;"></i>
+            </div>
+            <h2>Projects</h2>
+            <p class="lead text-muted mb-4">
+                Manage your projects and track progress effectively with powerful tools.
+            </p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Coming Soon</h5>
+                            <p class="card-text text-muted">
+                                The Projects feature is currently in development. You'll be able to:
+                            </p>
+                            <ul class="list-unstyled text-start mt-3">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Create and organize projects</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Track project progress</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Assign tasks and deadlines</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Generate project reports</li>
+                            </ul>
+                            
+                            <div class="mt-4">
+                                <a href="{% url 'dashboard:home' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Billing - Django SaaS MVP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-credit-card" style="font-size: 4rem; color: #fd7e14;"></i>
+            </div>
+            <h2>Billing</h2>
+            <p class="lead text-muted mb-4">
+                Manage your subscription and payment methods securely.
+            </p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Coming Soon</h5>
+                            <p class="card-text text-muted">
+                                The Billing feature is currently in development. You'll be able to:
+                            </p>
+                            <ul class="list-unstyled text-start mt-3">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Manage subscription plans</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Update payment methods</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>View billing history</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Download invoices</li>
+                            </ul>
+                            
+                            <div class="mt-4">
+                                <a href="{% url 'dashboard:home' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
